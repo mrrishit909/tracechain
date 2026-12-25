@@ -78,7 +78,7 @@ function renderForward() {
     out.replaceChildren(el('p', fwd.snapshotLabel, 'prior'), el('p', fwd.contentInspectionNotice, 'note'), el('p', `${g(r.affectedShippedQuantity)} affected shipped from lot ${r.affectedInputLot}`, 'figure'));
     out.append(table('Affected customers', ['Customer', 'Name', 'Affected received'], r.customers.map((c) => [c.customerId, c.name, g(c.affectedReceived)])));
     const un = session.unreachedCustomers(fwd);
-    out.append(el('p', `Not reached by this trace: ${un.map((c) => c.id).join(', ') || 'none'}. Outside this trace only — NOT certified safe.`, 'note'));
+    out.append(el('p', `Not reached by this trace: ${un.map((c) => c.id).join(', ') || 'none'}. Outside this trace only; NOT certified safe.`, 'note'));
     out.append(el('h3', 'Shipment paths (accessible route list)'));
     const ol = el('ol', undefined, 'routes');
     for (const p of r.paths) ol.append(el('li', `${p.text} · ${g(p.quantity)}`));
@@ -116,7 +116,7 @@ function renderEvidence(id) {
       const lines = [...detail.inputs.map((i) => ['input', i.lotId, g(i.quantity), i.sourceRow]), ...detail.outputs.map((o) => ['output', o.lotId, g(o.quantity), o.sourceRow])];
       out.append(table('Transformation lines', ['Role', 'Lot', 'Quantity', 'Source row'], lines));
     }
-    if (massBalance) out.append(el('p', `Mass balance: in ${g(massBalance.inputGrams)}, out ${g(massBalance.outputGrams)}, configured loss ${g(massBalance.configuredLoss)} — ${massBalance.balanced ? 'balanced' : 'NOT balanced'}.`));
+    if (massBalance) out.append(el('p', `Mass balance: in ${g(massBalance.inputGrams)}, out ${g(massBalance.outputGrams)}, configured loss ${g(massBalance.configuredLoss)}: ${massBalance.balanced ? 'balanced' : 'NOT balanced'}.`));
   } catch (e) { fail(out, e); }
 }
 
