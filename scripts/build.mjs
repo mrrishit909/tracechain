@@ -1,5 +1,5 @@
 // Copy an explicit whitelist into dist/. Never copies .git, audit, prompts, streams or logs.
-import { mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { mkdirSync, copyFileSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +17,12 @@ export function build(out = join(root, 'dist')) {
     mkdirSync(dirname(join(out, to)), { recursive: true });
     copyFileSync(join(root, from), join(out, to));
   }
+  // In the repo web/state.js sits one folder below src/; in dist it sits beside it. A relative './src/' keeps the
+  // site working under a sub-path such as /tracechain/ (a root-absolute '/src/' would not).
+  const state = join(out, 'state.js');
+  const text = readFileSync(state, 'utf8');
+  if (!text.includes("from '../src/index.js'")) throw new Error('state.js no longer imports ../src/index.js; update build.mjs');
+  writeFileSync(state, text.replace("from '../src/index.js'", "from './src/index.js'"));
   return out;
 }
 
