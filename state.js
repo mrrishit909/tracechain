@@ -1,8 +1,8 @@
 // Pure workflow state for the TraceChain review desk (no DOM). Every figure comes from the real engine.
 // Not a recall tool, safety certification or FDA/FSMA determination. Only the bundled sample is synthetic demo data;
 // anything a user imports is labeled UNVERIFIED USER-SUPPLIED, whatever its content, flags or file name say.
-// '../src/' resolves to the repo engine in Node and to /src/ in dist when served from the site root.
-import { Workspace, LIMITS, queryRecords, ORIGIN_BUNDLED_FIXTURE, ORIGIN_UNVERIFIED } from '../src/index.js';
+// '../src/' resolves to the repo engine in Node; scripts/build.mjs rewrites it to './src/' in dist.
+import { Workspace, LIMITS, queryRecords, ORIGIN_BUNDLED_FIXTURE, ORIGIN_UNVERIFIED } from './src/index.js';
 
 export const MAX_FILE_BYTES = LIMITS.maxInputBytes;
 /** Fixed, app-owned paths of the bundled sample (page-relative, as served from dist). Not caller-selectable. */
