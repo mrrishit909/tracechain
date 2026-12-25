@@ -99,7 +99,7 @@ export class Workspace {
     const o = originFields(this.#origin);
     return {
       snapshotBatchId: s.batchId, snapshotHash: s.contentHash,
-      snapshotLabel: `Results from accepted snapshot batch "${s.batchId}" — ${o.dataOriginLabel}`,
+      snapshotLabel: `Results from accepted snapshot batch "${s.batchId}": ${o.dataOriginLabel}`,
       dataOrigin: o.dataOrigin, dataOriginVerified: o.dataOriginVerified, dataOriginLabel: o.dataOriginLabel,
       contentInspectionNotice: o.contentInspectionNotice,
     };
